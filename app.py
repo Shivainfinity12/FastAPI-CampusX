@@ -84,5 +84,17 @@ def predict_premium(data: UserInput):    # Here data is in pydantic object
     }])
 
     prediction = model.predict(input_df)[0]
+    probabilities = model.predict_proba(input_df)[0]
+    class_probs = dict(zip(model.classes_, map(lambda p: round(float(p), 4), probabilities)))
+    confidence = round(float(max(probabilities)), 4)
 
-    return JSONResponse(status_code=200, content={'predicted_category': prediction})
+    return JSONResponse(
+        status_code=200,
+        content={
+            "response": {
+                "predicted_category": prediction,
+                "confidence": confidence,
+                "class_probabilities": class_probs,
+            }
+        },
+    )
