@@ -70,7 +70,9 @@ class UserInput(BaseModel):
             return 3
         
 @app.post('/predict')
-def predict_premium(data: UserInput):
+def predict_premium(data: UserInput):    # Here data is in pydantic object
+
+    # input panda dataframe ke format me bheja jayega
 
     input_df = pd.DataFrame([{
         'bmi': data.bmi,
